@@ -23,13 +23,7 @@ import RxCocoa
 
 /// An enumeration to provide a list of valid gestures
 public enum RxGestureTypeOption: Equatable {
-    
-    //: iOS gestures
-    case tap
-	case tapNumberOfTimes(Int)
-    case swipeLeft, swipeRight, swipeUp, swipeDown
-    case longPress
-    
+
     //: Shared gestures
     case pan(PanConfig)
     case rotate(RotateConfig)
@@ -40,7 +34,7 @@ public enum RxGestureTypeOption: Equatable {
 
     public static func all() -> [RxGestureTypeOption] {
         return [
-            .tap, .tapNumberOfTimes(0), .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .longPress, .pan(.any), rotate(.any),
+            .pan(.any), rotate(.any),
             .click, .rightClick, .clickNumberOfTimes(0)
         ]
     }
@@ -49,9 +43,7 @@ public enum RxGestureTypeOption: Equatable {
 public func ==(lhs: RxGestureTypeOption, rhs: RxGestureTypeOption) -> Bool {
     switch (lhs, rhs) {
 
-        case (.tap, .tap), (.tapNumberOfTimes,.tapNumberOfTimes), (.swipeLeft, .swipeLeft), (.swipeRight, .swipeRight),
-             (.swipeUp, .swipeUp), (.swipeDown, .swipeDown), (.longPress, .longPress),
-             (.pan, .pan), (.rotate, .rotate), (.click, .click),
+        case (.pan, .pan), (.rotate, .rotate), (.click, .click),
              (.rightClick, .rightClick), (.clickNumberOfTimes, .clickNumberOfTimes):
             
             return true
