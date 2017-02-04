@@ -18,11 +18,14 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-
 import RxSwift
 import RxCocoa
 
 public extension ObservableType where E: UIGestureRecognizer {
+    public func filterState(_ state: UIGestureRecognizerState) -> Observable<E> {
+        return filterState(in: [state])
+    }
+
     public func filterState(in states: [UIGestureRecognizerState]) -> Observable<E> {
         return self.filter { gesture in
             return states.contains(gesture.state)
